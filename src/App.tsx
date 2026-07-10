@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { Header } from './components/header';
 import { NewTask } from './components/new-task';
 import { TaskList } from './components/task-list';
@@ -5,13 +7,32 @@ import { ListTasks } from './components/list-tasks';
 import { ItemRemoved } from './components/item-removed';
 
 export default function App() {
+  type Task ={
+    id: string;
+    title: string;
+    completed: boolean;
+  }
+
+  const [tasks, setTasks] = useState<Task[]>([])
+
+  function handleAddTask(title: string) {
+    const newTask = {
+      id: crypto.randomUUID(),
+      title: title,
+      completed: false,
+    };
+  
+    setTasks([...tasks, newTask]);
+  }
+
   return (
+
     <div className=' min-h-dvh w-full bg-gray-600
      font-inter text-white'>
       <Header />
-      <NewTask />
-      <TaskList/>
-      <ListTasks />
+      <NewTask onAddTask={handleAddTask} />
+      <TaskList tasks={tasks} />
+      <ListTasks tasks={tasks} />
       <ItemRemoved />
     </div>
   )
