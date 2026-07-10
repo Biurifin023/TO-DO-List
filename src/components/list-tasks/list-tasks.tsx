@@ -7,7 +7,7 @@ type Task = {
     completed: boolean;
 }
 
-export function ListTasks({ tasks, onToggleTask }: { tasks: Task[], onToggleTask: (id: string) => void }) {
+export function ListTasks({ tasks, onToggleTask, onRemoveTask }: { tasks: Task[], onToggleTask: (id: string) => void, onRemoveTask: (id: string) => void }) {
     return (
         <div className="flex flex-col gap-4 p-6 md:w-1/2 mx-auto">
             {
@@ -33,7 +33,8 @@ export function ListTasks({ tasks, onToggleTask }: { tasks: Task[], onToggleTask
                 
                 <button 
                 type="button" 
-                className="text-gray-300 hover:text-danger cursor-pointer">
+                className="text-gray-300 hover:text-danger cursor-pointer"
+                onClick={() => onRemoveTask(task.id)}>
                     <FaTrash />
                 </button>
                 </div>

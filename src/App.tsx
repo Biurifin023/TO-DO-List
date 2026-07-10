@@ -29,6 +29,10 @@ export default function App() {
     setTasks(tasks.map(task => task.id === id ? { ...task, completed: !task.completed } : task));
   }
 
+  function handleRemoveTask(id: string) {
+    setTasks(tasks.filter(task => task.id !== id))
+  }
+
   return (
 
     <div className=' min-h-dvh w-full bg-gray-600
@@ -38,7 +42,8 @@ export default function App() {
       <TaskList tasks={tasks} />
       <ListTasks 
       tasks={tasks} 
-      onToggleTask={handleToggleTask} />
+      onToggleTask={handleToggleTask}
+      onRemoveTask={handleRemoveTask} />
       <ItemRemoved />
     </div>
   )
