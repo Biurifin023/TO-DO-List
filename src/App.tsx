@@ -3,7 +3,7 @@ import { NewTask } from './components/new-task';
 
 export default function App() {
   return (
-    <div className=' min-h-dvh w-full bg-gray-900/90
+    <div className=' min-h-dvh w-full bg-gray-600
      font-inter text-white'>
       <Header />
       <NewTask />
