@@ -12,6 +12,7 @@ export default function App() {
     title: string;
     completed: boolean;
   }
+  const [ShowItemRemoved, setShowItemRemoved] = useState(false)
 
   const [tasks, setTasks] = useState<Task[]>([])
 
@@ -31,6 +32,7 @@ export default function App() {
 
   function handleRemoveTask(id: string) {
     setTasks(tasks.filter(task => task.id !== id))
+    setShowItemRemoved(true)
   }
 
   return (
@@ -44,7 +46,9 @@ export default function App() {
       tasks={tasks} 
       onToggleTask={handleToggleTask}
       onRemoveTask={handleRemoveTask} />
-      <ItemRemoved />
+      {ShowItemRemoved && <ItemRemoved 
+      onDismiss={() => setShowItemRemoved(false)}/>}
     </div>
+    
   )
 }
