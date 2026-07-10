@@ -24,6 +24,10 @@ export default function App() {
   
     setTasks([...tasks, newTask]);
   }
+  
+  function handleToggleTask(id: string) {
+    setTasks(tasks.map(task => task.id === id ? { ...task, completed: !task.completed } : task));
+  }
 
   return (
 
@@ -32,7 +36,9 @@ export default function App() {
       <Header />
       <NewTask onAddTask={handleAddTask} />
       <TaskList tasks={tasks} />
-      <ListTasks tasks={tasks} />
+      <ListTasks 
+      tasks={tasks} 
+      onToggleTask={handleToggleTask} />
       <ItemRemoved />
     </div>
   )

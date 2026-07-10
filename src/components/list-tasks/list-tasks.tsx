@@ -7,7 +7,7 @@ type Task = {
     completed: boolean;
 }
 
-export function ListTasks({ tasks }: { tasks: Task[] }) {
+export function ListTasks({ tasks, onToggleTask }: { tasks: Task[], onToggleTask: (id: string) => void }) {
     return (
         <div className="flex flex-col gap-4 p-6 md:w-1/2 mx-auto">
             {
@@ -17,6 +17,7 @@ export function ListTasks({ tasks }: { tasks: Task[] }) {
             tasks.map(task => (
                 <div key={task.id} className="flex items-center gap-2 justify-between bg-gray-500 p-4 rounded-md">
                 <button
+                    onClick={() => onToggleTask(task.id)}
                     type="button"
                     aria-label="Marcar tarefa como concluída"
                     className="w-4 h-4 rounded-full border-2 border-blue flex items-center justify-center hover:border-blue-dark transition-colors mr-2 cursor-pointer"> {task.completed ? (
