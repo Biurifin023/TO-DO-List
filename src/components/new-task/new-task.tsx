@@ -1,4 +1,5 @@
 import { FaPlus } from 'react-icons/fa';
+
 export function NewTask() {
     return (
         <div className='flex gap-2 items-center justify-center p-6 absolute top-48 -translate-y-1/2 left-0 right-0 md:w-1/2 mx-auto'>
