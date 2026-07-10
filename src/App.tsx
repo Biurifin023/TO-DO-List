@@ -1,5 +1,6 @@
 import { Header } from './components/header';
 import { NewTask } from './components/new-task';
+import { ListNoTasks } from './components/list';
 
 export default function App() {
   return (
@@ -7,6 +8,7 @@ export default function App() {
      font-inter text-white'>
       <Header />
       <NewTask />
+      <ListNoTasks />
     </div>
   )
 }
