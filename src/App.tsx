@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 import { Header } from './components/header';
 import { NewTask } from './components/new-task';
@@ -12,9 +12,16 @@ export default function App() {
     title: string;
     completed: boolean;
   }
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const saved = localStorage.getItem('tasks')
+    return saved ? JSON.parse(saved) : []
+  })
   const [ShowItemRemoved, setShowItemRemoved] = useState(false)
 
-  const [tasks, setTasks] = useState<Task[]>([])
+
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+  }, [tasks])
 
   function handleAddTask(title: string) {
     const newTask = {
