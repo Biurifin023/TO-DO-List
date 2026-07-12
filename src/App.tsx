@@ -42,6 +42,22 @@ export default function App() {
     setShowItemRemoved(true)
   }
 
+  function handleEditTask(id: string, title: string) {
+    const newTitle = title.trim()
+  
+    if (newTitle === '') {
+      return  // não deixa salvar texto vazio
+    }
+  
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, title: newTitle }
+          : task
+      )
+    )
+  }
+
   return (
 
     <div className=' min-h-dvh w-full bg-gray-600
@@ -52,7 +68,8 @@ export default function App() {
       <ListTasks 
       tasks={tasks} 
       onToggleTask={handleToggleTask}
-      onRemoveTask={handleRemoveTask} />
+      onRemoveTask={handleRemoveTask}
+      onEditTask={handleEditTask} />
       {ShowItemRemoved && <ItemRemoved 
       onDismiss={() => setShowItemRemoved(false)}/>}
     </div>

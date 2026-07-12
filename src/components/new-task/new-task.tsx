@@ -1,13 +1,16 @@
 import { FaPlus } from 'react-icons/fa';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 
 export function NewTask({ onAddTask }: { onAddTask: (title: string) => void }) {
     const [newTask, setNewTask] = useState('')
 
-    function handleAddTask() {
+    function handleAddTask(event: FormEvent) {
+        event.preventDefault()
+
         const title = newTask.trim()
     
         if (title === '') {
+            alert('Digite uma tarefa antes de criar.')
             return
         }
         onAddTask(title)
@@ -15,7 +18,10 @@ export function NewTask({ onAddTask }: { onAddTask: (title: string) => void }) {
     }    
     
     return (
-        <div className='flex gap-2 items-center justify-center p-6 absolute top-48 -translate-y-1/2 left-0 right-0 md:w-1/2 mx-auto'>
+        <form
+            onSubmit={handleAddTask}
+            className='flex gap-2 items-center justify-center p-6 absolute top-48 -translate-y-1/2 left-0 right-0 md:w-1/2 mx-auto'
+        >
             <input
             value={newTask}
             onChange={(e) => setNewTask(e.target.value)}
@@ -24,9 +30,8 @@ export function NewTask({ onAddTask }: { onAddTask: (title: string) => void }) {
             placeholder="Adicione uma nova tarefa" />
 
             <button 
-            onClick={handleAddTask}
             type="submit" 
             className='bg-blue-dark text-white font-bold text-sm px-4 py-3 rounded-md hover:bg-blue transition-colors cursor-pointer flex items-center gap-2'>Criar <FaPlus size={13} /></button>
-        </div>
+        </form>
     )
 }

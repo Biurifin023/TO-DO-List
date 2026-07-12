@@ -1,5 +1,6 @@
 import { FaTrash, FaCheck } from "react-icons/fa"
 import { ListNoTasks } from "../list-no-tasks/list-no-tasks"
+import { useState } from "react";
 
 type Task = {
     id: string;
@@ -7,7 +8,11 @@ type Task = {
     completed: boolean;
 }
 
-export function ListTasks({ tasks, onToggleTask, onRemoveTask }: { tasks: Task[], onToggleTask: (id: string) => void, onRemoveTask: (id: string) => void }) {
+export function ListTasks({ tasks, onToggleTask, onRemoveTask, onEditTask }: { tasks: Task[], onToggleTask: (id: string) => void, onRemoveTask: (id: string) => void, onEditTask: (id: string, title: string) => void }) {
+
+    const [editingId, setEditingId] = useState<string | null>(null)
+    const [editedTitle, setEditedTitle] = useState<string>('')
+
     return (
         <div className="flex flex-col gap-4 p-6 md:w-1/2 mx-auto">
             {
@@ -27,9 +32,47 @@ export function ListTasks({ tasks, onToggleTask, onRemoveTask }: { tasks: Task[]
                     )}
                 </button>
                 
-                <p className= {task.completed ? "text-gray-300 line-through" : "text-gray-100"}>
-                    {task.title}
-                </p>
+                {editingId === task.id ? (
+                    <input
+                        type="text"
+                        value={editedTitle}
+                        onChange={(e) => setEditedTitle(e.target.value)}
+                        onBlur={() => {
+                            if (editedTitle.trim() === '') {
+                                setEditingId(null)
+                                return
+                            }
+                            onEditTask(task.id, editedTitle)
+                            setEditingId(null)
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                                if (editedTitle.trim() === '') {
+                                    setEditingId(null)
+                                    return
+                                }
+                                onEditTask(task.id, editedTitle)
+                                setEditingId(null)
+                            }
+                            if (e.key === 'Escape') {
+                                setEditingId(null)
+                            }
+                        }}
+                        autoFocus
+                        className="flex-1 bg-gray-400 text-white text-sm px-2 py-1 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-dark"
+                    />
+                ) : (
+                    <p
+                        title="Editar tarefa"
+                        className={task.completed ? "text-gray-300 line-through cursor-pointer" : "text-gray-100 cursor-pointer"}
+                        onClick={() => {
+                            setEditingId(task.id)
+                            setEditedTitle(task.title)
+                        }}
+                    >
+                        {task.title}
+                    </p>
+                )}
                 
                 <button 
                 type="button" 
